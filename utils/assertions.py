@@ -6,6 +6,8 @@ import requests
 import constants as const
 import utils.data_generator as data_gener
 import utils.api_functions as api_funcs
+from custom_requester.custom_requester import CustomRequester
+from utils.url_helper import booking_url
 
 ################################################################################
                                 # Вспомогательные функции
@@ -112,11 +114,8 @@ def assert_delete_booking(deleted_booking_response, booking_api, booking_id):
     # Бронь удалена
     assert_equal(201, deleted_booking_response.status_code)
 
-    # Получение информации о бронировании
-    get_booking_response = booking_api.get_booking(booking_id)
-
-    # Бронирование отсутствует
-    assert_equal(404, get_booking_response.status_code)
+    # Получение информации о бронировании - ожидаем 404
+    get_booking_response = booking_api.get_booking(booking_id, 404)
 
 
 ################################################################################

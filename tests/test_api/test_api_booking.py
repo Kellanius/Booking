@@ -12,12 +12,12 @@ class TestBookings:
 
     def test_positive_create_booking(self, booking_data, auth_session):
 
+        # Создаю экземпляр класса для работы с апи запросами
+        booking_api = api_funcs.BookingAPI(auth_session)
+
         ########################################
                     # Создание брони
         ########################################
-
-        # Создаю экземпляр класса для работы с апи запросами
-        booking_api = api_funcs.BookingAPI(auth_session)
 
         # Создаю бронирование
         create_booking_response = booking_api.create_booking(booking_data)

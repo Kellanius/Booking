@@ -3,6 +3,7 @@ import requests
 import constants as const
 from faker import Faker
 import utils.data_generator as data_gener
+from custom_requester.custom_requester import CustomRequester
 
 faker = Faker()
 
@@ -23,7 +24,10 @@ def auth_session():
     assert token is not None, "В ответе не оказалось токена"
 
     session.headers.update({"Cookie": f"token={token}"})
-    return session
+
+    requester = CustomRequester(session, const.BASE_URL)
+
+    return requester
 
 @pytest.fixture
 def booking_data():
